@@ -1,0 +1,37 @@
+name: 'finacle_risk_privacy_engine'
+version: '1.0.0'
+config-version: 2
+profile: 'finacle_risk_privacy_engine'
+
+require-dbt-version: [">=1.10.0", "<2.0.0"]
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  # Illustrative corridor rates for synthetic data only.
+  # Replace with governed treasury rates before any real-world use.
+  usd_to_kes: 129.00
+  gbp_to_kes: 163.00
+  eur_to_tzs: 2850.00
+  tzs_to_kes: 0.0488
+
+models:
+  finacle_risk_privacy_engine:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts

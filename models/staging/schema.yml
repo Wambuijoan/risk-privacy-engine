@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: "Staging transactions with PII hashed at the boundary."
+    columns:
+      - name: transaction_id
+        data_tests:
+          - unique
+          - not_null
+      - name: amount_kes
+        data_tests:
+          - not_null
+      - name: corridor
+        data_tests:
+          - accepted_values:
+              values: ["USD_TO_KES", "GBP_TO_KES", "EUR_TO_TZS"]

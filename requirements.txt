@@ -1,0 +1,9 @@
+# dbt v1 stack. Pin below v2 so the dbt-duckdb adapter remains compatible.
+dbt-core>=1.10,<1.11
+dbt-duckdb>=1.10,<1.11
+duckdb>=1.4,<2.0
+pandas>=2.2,<3.0
+numpy>=2.0,<3.0
+faker>=33,<40
+sqlfluff>=3.0,<4.0
+sqlfluff-templater-dbt>=3.0,<4.0

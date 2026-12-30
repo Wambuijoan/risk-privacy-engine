@@ -1,0 +1,12 @@
+finacle_risk_privacy_engine:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "data/finacle_warehouse.duckdb"
+      schema: main
+      threads: 4
+      module_paths:
+        - dbt_plugins
+      plugins:
+        - module: pii_udf

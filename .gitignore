@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local data and DuckDB state
+data/raw/*.csv
+data/*.duckdb
+data/*.duckdb.wal
+
+# dbt artifacts
+target/
+dbt_packages/
+logs/
+*.log
+
+# Local profile overrides
+profiles.local.yml
+
+# Tool caches
+.sqlfluff_cache/
+.DS_Store
