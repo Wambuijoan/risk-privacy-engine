@@ -5,4 +5,8 @@ sources:
     meta:
       external_location: "read_csv_auto('data/raw/{name}.csv', header=true)"
     tables:
+      - name: customers
+      - name: accounts
       - name: transactions
+      - name: device_logs
+      - name: kdpa_consents

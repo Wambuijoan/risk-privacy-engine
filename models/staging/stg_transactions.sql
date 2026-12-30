@@ -3,13 +3,15 @@ with source as (
 )
 
 select
-    transaction_id,
-    {{ mask_pii('full_name') }} as customer_name_hash,
-    {{ mask_pii('email') }} as email_hash,
-    {{ mask_pii('phone') }} as phone_hash,
-    {{ mask_pii('national_id') }} as national_id_hash,
-    {{ mask_pii('account_number') }} as account_number_hash,
-    {{ convert_to_kes_base('amount', 'corridor') }} as amount_kes,
+    txn_id,
+    sender_account_id,
+    recipient_identifier,
+    rail_type,
     corridor,
-    cast(transaction_date as timestamp) as transaction_date
+    cast(source_amount as decimal(18, 2)) as source_amount,
+    source_currency,
+    cast(fx_rate as decimal(18, 6)) as fx_rate,
+    {{ convert_to_kes_base('source_amount', 'corridor') }} as amount_kes,
+    cast(txn_timestamp as timestamp) as txn_timestamp,
+    device_id
 from source
